@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CRUD</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="crud">
+
+        <div class="titre">
+            <h1>crud</h1>
+            <h3>systeme de gestion de produits</h3>
+        </div>
+
+        <div class="entree">
+            <form action="">
+                <input type="text" id="titre"  placeholder="titre">
+                <div class="prix_container">
+                    <input onkeyup="getTotal()" type="number" id="prix" placeholder="prix">
+                    <input onkeyup="getTotal()" type="number" id="tva" placeholder="tva">
+                    <input onkeyup="getTotal()" type="number" id="ads" placeholder="ads">
+                    <input onkeyup="getTotal()" type="number" id="reduction" placeholder="reduction">
+                    <small id="total"></small>
+                </div>
+                <input type="number" id="compte" placeholder="compte">
+                <input type="text" id="categorie" placeholder="categorie">
+                <input type="reset" class="btn" id="reset" value="RESET">
+            </form>
+            <button id="creer" class="btn">CREER</button>
+        </div>
+
+        <div class="sotie">
+            <div class="recherche">
+                <input onkeyup="searchData(this.value)" type="text" id="rechercher" placeholder="rechercher">
+                <div class="btnRecherche">
+                    <button onclick="getSearchMood(this.id)" id="rechercheTitre" class="btn">Rechercher par titre</button>
+                    <button onclick="getSearchMood(this.id)" id="rechercheCategorie"  class="btn">Rechercher par categorie</button>
+                </div>
+            </div>
+        </div>
+        <div id="deleteAll"></div>
+        <table>
+            <tr class="tableHead">
+                <th>ID</th>
+                <th>Titre</th>
+                <th>Prix</th>
+                <th>TVA</th>
+                <th>ADS</th>
+                <th>Reduction</th>
+                <th>Total</th>
+                <th>Categorie</th>
+                <th>MODIFIER</th>
+                <th>SUPPRIMER</th>
+            </tr>
+            <tbody id="tableBody">
+              
+            </tbody>
+        </table>
+    </div>
+
+
+    <script src="script.js"></script>
+</body>
+
+</html>
