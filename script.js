@@ -7,9 +7,12 @@ let total = document.getElementById("total");
 let compte = document.getElementById("compte");
 let categorie = document.getElementById("categorie");
 let recherche = document.getElementById("recherche");
+let tableBody = document.getElementById("tableBody");
+let deleteAllProduct = document.getElementById("deleteAll");
+let creer = document.getElementById("creer");
 
 let indice;
-let dataProd = loadData();
+let dataProd = JSON.parse(loadData());
 let searchMood = "titre";
 
 function getTotal() {
@@ -71,11 +74,46 @@ function ligneHTML(p, i) {
       <td>${p.ads}</td>
       <td>${p.reduction}</td>
       <td>${p.total}</td>
-      <td>${p.compte}</td>
       <td>${p.categorie}</td>
-      <button onclick="update(${i})">MODIFIER</button>
-      <button onclick="deletData(${i})">SUPPRIMER</button>
+      <td><button onclick="update(${i})">MODIFIER</button></td>
+      <td><button onclick="deletData(${i})">SUPPRIMER</button></td>
     </tr>
   
   `;
+}
+function showData() {
+  let table = "";
+  for (let i = 0; i < dataProd.length; i++) {
+    table = table + ligneHTML(dataProd[i], i);
+  }
+  tableBody.innerHTML = table;
+  if (dataProd.length > 0) {
+    deleteAllProduct.innerHTML = `
+    <button onclick="deleteAll()" class="deleteAll btn"> SUPPRIMER TOUT LES PRODUITS (${dataProd.length}) </button>
+    `;
+  } else {
+    deleteAllProduct.innerHTML = "";
+  }
+}
+
+showData();
+function creerProduit() {
+  let produit = getData();
+  console.log;
+  if (creer.innerHTML == "CREER") {
+    let n = Number(compte.value);
+    if (n < 1 || n == "") {
+      n = 1;
+    }
+    for (let i = 0; i < n; i++) {
+      dataProd.push(produit);
+    }
+  } else {
+    dataProd[indice] = produit;
+    creer.innerHTML = "CREER";
+    compte.style.display = "block";
+  }
+  showData();
+  saveData();
+  clearData();
 }
