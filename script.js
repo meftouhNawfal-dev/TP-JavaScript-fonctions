@@ -12,7 +12,7 @@ let deleteAllProduct = document.getElementById("deleteAll");
 let creer = document.getElementById("creer");
 
 let indice;
-let dataProd = JSON.parse(loadData());
+let dataProd =loadData();
 let searchMood = "titre";
 
 function getTotal() {
@@ -32,7 +32,7 @@ function getTotal() {
 function loadData() {
   let data = localStorage.getItem("product");
   if (data !== null && data !== "[]") {
-    return data;
+    return JSON.parse(data);
   } else {
     return [];
   }
@@ -117,3 +117,88 @@ function creerProduit() {
   saveData();
   clearData();
 }
+
+function deletData(i){
+  dataProd.splice(i,1);
+  saveData()
+  showData();
+}
+
+function deleteAll() {
+
+    dataProd = [];
+
+    localStorage.removeItem("product");
+
+    showData();
+}
+
+
+function update(i) {
+
+    titre.value = dataProd[i].titre;
+    prix.value = dataProd[i].prix;
+    tva.value = dataProd[i].tva;
+    ads.value = dataProd[i].ads;
+    reduction.value = dataProd[i].reduction;
+    categorie.value = dataProd[i].categorie;
+
+    getTotal();
+
+    creer.innerHTML = "MODIFIER";
+
+    compte.style.display = "none";
+
+    indice = i;
+
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+}
+
+
+function getSearchMood(id) {
+
+    if (id === "rechercheTitre") {
+
+        searchMood = "titre";
+
+        rechercher.placeholder = "Rechercher par titre";
+
+    } else {
+
+        searchMood = "categorie";
+
+        rechercher.placeholder = "Rechercher par categorie";
+    }
+
+    rechercher.focus();
+
+    rechercher.value = "";
+
+    showData();
+}
+
+
+function searchData(value) {
+
+    let tableau = "";
+
+    for (let i = 0; i < dataProd.length; i++) {
+
+        if (
+            dataProd[i][searchMood]
+                .toLowerCase()
+                .includes(value.toLowerCase())
+        ) {
+
+            tableau += ligneHTML(dataProd[i], i);
+        }
+    }
+
+    tableBody.innerHTML = tableau;
+}
+
+// Afficher les produits au démarrage
+showData();
